@@ -14,7 +14,7 @@ shasum -a 256 *.zip *.exe > SHA256SUMS.txt
 gh release upload v1.0 -R danifunker/nt4ports SHA256SUMS.txt --clobber
 ```
 
-Make the checksum file from the full set of release assets, not just the new one. Then download the release and run `shasum -a 256 -c SHA256SUMS.txt`, and update [[Status]] and [[Open Items]].
+Make the checksum file from the full set of release assets, not just the new one. Then download the release and run `shasum -a 256 -c SHA256SUMS.txt`. Update the download table on [[Home]] (links and sizes), [[Status]] and [[Open Items]].
 
 ## What never goes in
 

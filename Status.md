@@ -1,0 +1,39 @@
+# Status
+
+Updated 2026-11-12. "Tested" means run on that machine, not just built.
+
+| App | Alpha | PowerPC | ARM (PINT) |
+|---|---|---|---|
+| 7-Zip 9.20 | Built and tested | Built and tested | Built, tested in QEMU |
+| Notepad++ 3.3 | Built and tested | Built and tested | Built, tested in QEMU |
+| UnixBench (CPU tests) | Built | Built | Built, tested in QEMU |
+
+## 7-Zip 9.20
+
+All components: `7zFM`, `7zG`, `7z`, `7z.dll`, `7za`, `7-zip.dll`, `7z.sfx`, `7zCon.sfx`, and `Formats\Rar5.dll` for RAR5.
+
+| | Alpha | PowerPC | ARM |
+|---|---|---|---|
+| Compiler | Visual C++ 6.0 | Visual C++ 4.x | PINT SDK (MSVC 14) |
+| 7za create, test, extract | Yes | Yes | Yes |
+| 7z.dll formats (tar, gz, bz2, xz, 7z AES) | Yes | Yes | Yes |
+| RAR5 through Rar5.dll | Yes | Yes | Yes |
+| RAR4 | | Not tested | |
+| File manager | Yes | Yes | Yes |
+| 7zG dialogs and benchmark | | Yes | |
+| 7zCon.sfx | | Yes | |
+| 7z.sfx | Not tested | Yes | Not tested |
+| 7-zip.dll (Explorer menu) | Not tested | Loads, not registered | Not tested |
+
+## Notepad++ 3.3
+
+| | Alpha | PowerPC | ARM |
+|---|---|---|---|
+| Compiler | Visual C++ 6.0 | Visual C++ 4.x | PINT SDK |
+| Open, edit, save | Yes | Yes | Yes |
+| Find, Style Configurator | | Yes | |
+| Printing, plugins, other dialogs | Not tested | Not tested | Not tested |
+
+## UnixBench
+
+The portable CPU tests (Dhrystone, Whetstone, arith, hanoi) in one executable. Alpha also has per-CPU builds (EV4, EV5, EV56, EV6).

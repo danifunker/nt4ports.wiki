@@ -4,7 +4,7 @@ Every build goes into the [v1.0 release](https://github.com/danifunker/nt4ports/
 
 ## Naming
 
-`<app>-<version>-nt4-<cpu>.zip`, where `<cpu>` is `alpha`, `ppc` or `arm`. Each zip has one top folder of the same name, the program's licence files, and `README-PORT.TXT` with what was tested and what wasn't.
+`<app>-<version>-nt4-<cpu>.zip`, where `<cpu>` is `alpha`, `mips`, `ppc` or `arm`. Each zip has one top folder of the same name, the program's licence files, and `README-PORT.TXT` with what was tested and what wasn't.
 
 ## Adding or replacing a build
 
@@ -23,5 +23,8 @@ Make the checksum file from the full set of release assets, not just the new one
 - The full source zip in `~/Downloads/nt-builds/zips` still has Filemon/Regmon files. Upload a stripped copy of `nt4-port-sources.zip`.
 
 ## Source
+
+FileZilla is the exception: its source is in the repository, and `filezilla/nt4/package.sh` makes its four zips and `filezilla-2.2.32-nt4-src.zip` from the builds of `filezilla/nt4/build.sh`.
+
 
 `nt4-port-sources.zip` holds the patches, build scripts and the original source packages, so each binary can be rebuilt. The same patches are in the repository.

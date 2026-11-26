@@ -9,6 +9,8 @@ Check items off here as they are done, and add new ones at the bottom of their s
 - [ ] Notepad++ on ARM: the standard toolbar shows the wrong icons, so `pint/config.xml` sets the small one.
 - [ ] 7-Zip file manager on ARM and PowerPC: toolbar has no text labels; Shift and Ctrl clicks in the file list aren't detected.
 - [ ] Notepad++ 3.3 lists user-defined languages under Settings, not Language. This is in the original source.
+- [ ] FileZilla with NT 4.0's own comctl32: no rebar (Quickconnect bar under the toolbar), no progress bars in the queue, and the speed limit rules dialog needs comctl32 4.70 for its date picker.
+- [ ] FileZilla has no FTP over SSL/TLS (no OpenSSL DLLs for these CPUs), no language DLLs and no help file.
 
 ## Not tested yet
 
@@ -17,6 +19,9 @@ Check items off here as they are done, and add new ones at the bottom of their s
 - [ ] 7-Zip `7z.sfx` on Alpha and ARM.
 - [ ] Notepad++ printing, plugins and most dialogs, everywhere.
 - [ ] Any build on a real Raspberry Pi; ARM has only run in QEMU.
+- [ ] FileZilla on Alpha and MIPS: built, never run. MIPS needs a machine (MAME's Magnum, or tenox's NT 4.0 MIPS QEMU image).
+- [ ] FileZilla's SFTP (FzSFtp.exe), Site Manager and settings dialogs, everywhere.
+- [ ] FileZilla on the real FPGA cores (AlphaStation 200, RS/6000 7248).
 
 ## Releases
 

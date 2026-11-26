@@ -1,12 +1,13 @@
 # Status
 
-Updated 2026-11-12. "Tested" means run on that machine, not just built.
+Updated 2026-11-26. "Tested" means run on that machine, not just built.
 
-| App | Alpha | PowerPC | ARM (PINT) |
-|---|---|---|---|
-| 7-Zip 9.20 | Built and tested | Built and tested | Built, tested in QEMU |
-| Notepad++ 3.3 | Built and tested | Built and tested | Built, tested in QEMU |
-| UnixBench (CPU tests) | Built | Built | Built, tested in QEMU |
+| App | Alpha | MIPS | PowerPC | ARM (PINT) |
+|---|---|---|---|---|
+| 7-Zip 9.20 | Built and tested | — | Built and tested | Built, tested in QEMU |
+| Notepad++ 3.3 | Built and tested | — | Built and tested | Built, tested in QEMU |
+| UnixBench (CPU tests) | Built | — | Built | Built, tested in QEMU |
+| FileZilla 2.2.32 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 
 ## 7-Zip 9.20
 
@@ -37,3 +38,16 @@ All components: `7zFM`, `7zG`, `7z`, `7z.dll`, `7za`, `7-zip.dll`, `7z.sfx`, `7z
 ## UnixBench
 
 The portable CPU tests (Dhrystone, Whetstone, arith, hanoi) in one executable. Alpha also has per-CPU builds (EV4, EV5, EV56, EV6).
+
+## FileZilla 2.2.32
+
+FileZilla.exe and its SFTP helper FzSFtp.exe, built on Linux with [tenox7/ntsdk](https://github.com/tenox7/ntsdk) and the PINT SDK. MFC 6.0 everywhere: VC6's own on Alpha, built from its source for the others.
+
+| | Alpha | MIPS | PowerPC | ARM |
+|---|---|---|---|---|
+| Compiler | Visual C++ 6.0 | Visual C++ 4.1 | Visual C++ 4.1 | PINT SDK (MSVC 19) |
+| Tested on | | | NT 4.0 SP2, QEMU 40P | PINT 4.0, QEMU raspi2b |
+| Connect and list | Not run | Not run | Yes | Yes |
+| Download, upload (checked byte for byte) | Not run | Not run | Yes | Yes |
+| "File already exists" box | | | | Yes |
+| SFTP, Site Manager, settings dialogs | Not tested | Not tested | Not tested | Not tested |

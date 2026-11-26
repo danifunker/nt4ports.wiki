@@ -15,6 +15,12 @@ Forced headers (`notepad++/compat/npp_vc4.h`, `7zip/ppc/p7_vc4.h`) cover the mis
 - No `template<>`, `__declspec(selectany)` or `__declspec(nothrow)`, no local classes with member functions, no dependent default template arguments; it treats `pair<const K, V>` and `pair<K, V>` as one type, and hides a class's protected nested types from templates.
 - Visual C++ 4.1 for PowerPC crashes in its code generator (`mdmisc.c`, line 654) on many files compiled with a precompiled header.
 - It compiles VC6's MFC once those are rewritten (`filezilla/nt4/mfc/prepare.py`).
+- `friend class X;` before `X` is declared makes `X` a global class, but only in files that haven't seen the real one: callers and definitions then mangle the type differently, and the link fails with unresolved externals naming `class X` for `class NS::X`. Declare the class first. An elaborated `struct X` return type does the same.
+- Function template parameters must be deducible from the arguments (`f<565>(a)` doesn't compile). ScummVM's scalers take the pixel format as a function parameter instead.
+- No declarations in `if` or `while` conditions, no `__forceinline` and no `__declspec(noreturn)`; `typename` can be `#define`d to `class`.
+- `-vmg` is needed to take pointers to members of a class that isn't complete yet (`Debugger<T>` in ScummVM). Use it for every file of a program.
+- Without `-GX`, it won't make a temporary class object from a string literal for a `const String &` parameter; ScummVM also needed `-D_WINDOWS` for the same error in some files, cause unknown.
+- A pointer to an `extern "C"` function is a different type from a C++ one with the same signature: cast it.
 
 ## tenox7/ntsdk
 

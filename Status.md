@@ -9,6 +9,7 @@ Updated 2026-11-26. "Tested" means run on that machine, not just built.
 | UnixBench (CPU tests) | Built | Built | Built | Built, tested in QEMU |
 | FileZilla 2.2.32 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 | Neko Project II (np2_gdi) | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
+| ScummVM 0.6.1 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 
 Alpha, MIPS and PowerPC all build on Linux with [tenox7/ntsdk](https://github.com/tenox7/ntsdk) (see [[Build Machines]]). The MIPS builds have no machine to run on; ntsdk's `ntrun` can't stand in: 7-Zip needs `OLEAUT32.DLL`, which it lacks, and UnixBench's timed tests never end there. The ntsdk PowerPC builds of 7za and Notepad++ were also run on the QEMU 40P: 7z and zip archives made, tested and extracted byte for byte; a file opened, edited and saved.
 
@@ -65,3 +66,19 @@ spaztron64's [np2_gdi](https://github.com/spaztron64/np2_gdi) (Neko Project II 0
 | Tested on | | | NT 4.0 SP2, QEMU 40P | PINT 4.0, QEMU raspi2b |
 | Boots a floppy image and runs | Not run | Not run | Yes, 36 FPS | Yes, 11 FPS |
 | Sound, settings dialogs, hard disk images | Not tested | Not tested | Not tested | Not tested |
+
+## ScummVM 0.6.1
+
+ScummVM 0.6.1 with SDL 1.2.15 (GDI and `waveOut`), patched for Visual C++ 4.1 by `scummvm/` in the repository. No MP3, Ogg Vorbis, zlib or mpeg2.
+
+| | Alpha | MIPS | PowerPC | ARM |
+|---|---|---|---|---|
+| Compiler | Visual C++ 4.1 | Visual C++ 4.1 | Visual C++ 4.1 | PINT SDK |
+| Tested on | | | NT 4.0 SP2, QEMU 40P | PINT 4.0, QEMU raspi2b |
+| Launcher | Not run | Not run | Yes, and the add-game browser | Yes |
+| Day of the Tentacle (SCUMM v6) | Not run | Not run | Plays, saves and loads | Plays |
+| Flight of the Amazon Queen | Not run | Not run | Intro and game | Intro and game |
+| Sound | Not run | Not run | No sound card in the VM | Mixer starts; not listened to |
+| Simon the Sorcerer, Beneath a Steel Sky, Broken Sword | Not tested | Not tested | Not tested | Not tested |
+
+With no sound device, Flight of the Amazon Queen's intro used to wait for ever on its first sound effect (upstream's bug too); the patch makes the mixer drop sounds when it has no device. On the PowerPC VM's 16-colour desktop the colours band; use 65536 colours or more.

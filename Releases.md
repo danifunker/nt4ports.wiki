@@ -28,5 +28,7 @@ FileZilla is the exception: its source is in the repository, and `filezilla/nt4/
 
 Neko Project II: `np2_gdi/package.sh` makes its four zips and `np2_gdi-0.81a-nt4-src.zip`, upstream's source without its `bin/` (commercial disk images, a font ROM) and other build debris. Never ship upstream's disk images or ROMs.
 
+ScummVM: `scummvm/package.sh` makes its four zips and `scummvm-0.6.1-nt4-src.zip`, ScummVM 0.6.1 and SDL 1.2.15 as released plus the `scummvm` folder. SDL is linked statically, so its source goes with every release. Never ship game data.
+
 
 `nt4-port-sources.zip` holds the patches, build scripts and the original source packages, so each binary can be rebuilt. The same patches are in the repository.

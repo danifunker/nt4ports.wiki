@@ -22,6 +22,7 @@ Check items off here as they are done, and add new ones at the bottom of their s
 - [ ] FileZilla on Alpha and MIPS: built, never run. MIPS needs a machine (MAME's Magnum, or tenox's NT 4.0 MIPS QEMU image).
 - [ ] 7-Zip, Notepad++ and UnixBench on MIPS: built with ntsdk, in v1.0, never run. Same machine needed.
 - [ ] Neko Project II on Alpha and MIPS: built, never run. Its sound, settings dialogs and hard disk images, everywhere.
+- [ ] ScummVM on Alpha and MIPS: built, never run. Its sound, listened to, everywhere (the PowerPC VM has no sound card). Simon the Sorcerer, Beneath a Steel Sky and Broken Sword, everywhere.
 - [ ] FileZilla's SFTP (FzSFtp.exe), Site Manager and settings dialogs, everywhere.
 - [ ] FileZilla on the real FPGA cores (AlphaStation 200, RS/6000 7248).
 

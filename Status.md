@@ -4,10 +4,12 @@ Updated 2026-11-26. "Tested" means run on that machine, not just built.
 
 | App | Alpha | MIPS | PowerPC | ARM (PINT) |
 |---|---|---|---|---|
-| 7-Zip 9.20 | Built and tested | — | Built and tested | Built, tested in QEMU |
-| Notepad++ 3.3 | Built and tested | — | Built and tested | Built, tested in QEMU |
-| UnixBench (CPU tests) | Built | — | Built | Built, tested in QEMU |
+| 7-Zip 9.20 | Built and tested | Built | Built and tested | Built, tested in QEMU |
+| Notepad++ 3.3 | Built and tested | Built | Built and tested | Built, tested in QEMU |
+| UnixBench (CPU tests) | Built | Built, run with ntrun | Built | Built, tested in QEMU |
 | FileZilla 2.2.32 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
+
+Alpha, MIPS and PowerPC all build on Linux with [tenox7/ntsdk](https://github.com/tenox7/ntsdk) (see [[Build Machines]]). The MIPS builds have no machine to run on; their console programs can run under ntsdk's `ntrun`, except 7-Zip's, which need `OLEAUT32.DLL`. The ntsdk PowerPC builds of 7za and Notepad++ were also run on the QEMU 40P: 7z and zip archives made, tested and extracted byte for byte; a file opened, edited and saved.
 
 ## 7-Zip 9.20
 

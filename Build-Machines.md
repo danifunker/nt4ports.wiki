@@ -12,9 +12,18 @@ IBM RS/6000 7248 FPGA core on a MiSTer: PowerPC 604, NT 4.0 SP2. Visual C++ 4.x 
 
 No NT machine builds ARM. The `tenox7/pint40sdk` Docker image (`--platform linux/amd64`) holds the SDK and Microsoft C for ARM, which needs a one-time install that accepts the Visual Studio Build Tools licence. Testing is in QEMU `raspi2b`. Copy files onto the disk only after a proper NT shutdown.
 
-## Linux (FileZilla, all four CPUs)
+## Linux (every app, Alpha, MIPS and PowerPC)
 
-[tenox7/ntsdk](https://github.com/tenox7/ntsdk) runs Microsoft's own compilers with `ntrun`, no VM: its Visual C++ 4.1 for MIPS and PowerPC, and Visual C++ 6.0 for Alpha from the CD (`msvc60pro_en-us_alpha.iso`). ARM uses the PINT SDK. See the repository's `filezilla/README.md`.
+[tenox7/ntsdk](https://github.com/tenox7/ntsdk) runs Microsoft's own compilers with `ntrun`, no VM, so no NT machine is needed to build: Visual C++ 4.1 for Alpha, MIPS and PowerPC. FileZilla's Alpha build uses Visual C++ 6.0 for Alpha from the CD (`msvc60pro_en-us_alpha.iso`) instead. ARM uses the PINT SDK: ntsdk has no ARM target.
+
+| App | Script in the repository |
+|---|---|
+| 7-Zip | `7zip/ntsdk/build.sh alpha\|mips\|ppc 7z920` |
+| Notepad++ | `notepad++/ntsdk/build.sh alpha\|mips\|ppc npp.3.3.src` |
+| UnixBench | `unixbench/portable/build-ntsdk.sh [alpha] [mips] [ppc]` |
+| FileZilla | `filezilla/nt4/build.sh` (all four CPUs) |
+
+The v1.0 Alpha and PowerPC builds of 7-Zip, Notepad++ and UnixBench were made on the MiSTer machines above; the ntsdk scripts make the same programs. ntsdk's `ntrun` also runs console programs for any of the three CPUs, which is how the MIPS builds were checked.
 
 Test machines: NT 4.0 SP2 for PowerPC on QEMU's IBM 40P (tenox's image, with the `ntexec` agent for sending files and running programs), and PINT 4.0 on QEMU `raspi2b` (the `pint40-qemu` bundle).
 

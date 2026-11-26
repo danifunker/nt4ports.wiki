@@ -16,6 +16,16 @@ Forced headers (`notepad++/compat/npp_vc4.h`, `7zip/ppc/p7_vc4.h`) cover the mis
 - Visual C++ 4.1 for PowerPC crashes in its code generator (`mdmisc.c`, line 654) on many files compiled with a precompiled header.
 - It compiles VC6's MFC once those are rewritten (`filezilla/nt4/mfc/prepare.py`).
 
+## tenox7/ntsdk
+
+- `docker run --rm -v DIR:/src tenox7/ntsdk nt40 alpha|mips|ppc|x86 COMMAND`. Inside, `INCLUDE` is `C:\mstools\include;C:\msdev\include;C:\msdev\mfc\include` and `/src` is `Z:\src`.
+- The Alpha, MIPS and PowerPC SDKs have no `rc`. Run `ntsdk nt40 x86 rc` from the shell: `nmake` can't start it, so compile the `.rc` files before calling `nmake`.
+- Their `commctrl.h` and `prsht.h` predate Internet Explorer 3 (no `TCITEM`, `LVCOLUMN`, `COMBOBOXEXITEM`, `PBS_SMOOTH`). The x86 SDK's copies (`/opt/nt40/x86/msdev/include`) are CPU-neutral: put them first on the include path, and pass the folder to `rc` with `-i`.
+- No `NTSecAPI.h`. The Windows 2000 SDK's (`/opt/nt50/axp64/mssdk/include`) compiles with Visual C++ 4.1 once `ULONG_PTR` is defined.
+- `STRICT` isn't the default, as it is in later SDKs: `CallWindowProc` then takes a `FARPROC`. Define it.
+- A precompiled header left from another CPU's build gives syntax errors in unrelated headers. Clear the object folder first.
+- `ntrun` runs console programs of any CPU, slowly, so command-line tools can be tested without the machine. It has no `OLEAUT32.DLL`, so not 7-Zip.
+
 ## NT 4.0
 
 - `comctl32` can't add icons to 32-bit image lists, and `InitCommonControlsEx` may be missing. Fall back to `InitCommonControls`.

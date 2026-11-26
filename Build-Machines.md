@@ -22,6 +22,7 @@ No NT machine builds ARM. The `tenox7/pint40sdk` Docker image (`--platform linux
 | Notepad++ | `notepad++/ntsdk/build.sh alpha\|mips\|ppc npp.3.3.src` |
 | UnixBench | `unixbench/portable/build-ntsdk.sh [alpha] [mips] [ppc]` |
 | FileZilla | `filezilla/nt4/build.sh` (all four CPUs) |
+| Neko Project II | `np2_gdi/ntsdk/build.sh alpha\|mips\|ppc np2_gdi`, ARM: `np2_gdi/pint/build.sh` |
 
 The v1.0 Alpha and PowerPC builds of 7-Zip, Notepad++ and UnixBench were made on the MiSTer machines above; the ntsdk scripts make the same programs. No machine runs the MIPS builds yet.
 

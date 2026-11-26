@@ -26,5 +26,7 @@ Make the checksum file from the full set of release assets, not just the new one
 
 FileZilla is the exception: its source is in the repository, and `filezilla/nt4/package.sh` makes its four zips and `filezilla-2.2.32-nt4-src.zip` from the builds of `filezilla/nt4/build.sh`.
 
+Neko Project II: `np2_gdi/package.sh` makes its four zips and `np2_gdi-0.81a-nt4-src.zip`, upstream's source without its `bin/` (commercial disk images, a font ROM) and other build debris. Never ship upstream's disk images or ROMs.
+
 
 `nt4-port-sources.zip` holds the patches, build scripts and the original source packages, so each binary can be rebuilt. The same patches are in the repository.

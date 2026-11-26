@@ -8,6 +8,7 @@ Updated 2026-11-26. "Tested" means run on that machine, not just built.
 | Notepad++ 3.3 | Built and tested | Built | Built and tested | Built, tested in QEMU |
 | UnixBench (CPU tests) | Built | Built | Built | Built, tested in QEMU |
 | FileZilla 2.2.32 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
+| Neko Project II (np2_gdi) | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 
 Alpha, MIPS and PowerPC all build on Linux with [tenox7/ntsdk](https://github.com/tenox7/ntsdk) (see [[Build Machines]]). The MIPS builds have no machine to run on; ntsdk's `ntrun` can't stand in: 7-Zip needs `OLEAUT32.DLL`, which it lacks, and UnixBench's timed tests never end there. The ntsdk PowerPC builds of 7za and Notepad++ were also run on the QEMU 40P: 7z and zip archives made, tested and extracted byte for byte; a file opened, edited and saved.
 
@@ -53,3 +54,14 @@ FileZilla.exe and its SFTP helper FzSFtp.exe, built on Linux with [tenox7/ntsdk]
 | Download, upload (checked byte for byte) | Not run | Not run | Yes | Yes |
 | "File already exists" box | | | | Yes |
 | SFTP, Site Manager, settings dialogs | Not tested | Not tested | Not tested | Not tested |
+
+## Neko Project II (np2_gdi)
+
+spaztron64's [np2_gdi](https://github.com/spaztron64/np2_gdi) (Neko Project II 0.81a, C version, GDI and `waveOut`), commit `ac36bf2`, built unchanged on Linux by `np2_gdi/` in the repository.
+
+| | Alpha | MIPS | PowerPC | ARM |
+|---|---|---|---|---|
+| Compiler | Visual C++ 4.1 | Visual C++ 4.1 | Visual C++ 4.1 | PINT SDK |
+| Tested on | | | NT 4.0 SP2, QEMU 40P | PINT 4.0, QEMU raspi2b |
+| Boots a floppy image and runs | Not run | Not run | Yes, 36 FPS | Yes, 11 FPS |
+| Sound, settings dialogs, hard disk images | Not tested | Not tested | Not tested | Not tested |

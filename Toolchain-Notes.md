@@ -24,7 +24,7 @@ Forced headers (`notepad++/compat/npp_vc4.h`, `7zip/ppc/p7_vc4.h`) cover the mis
 - No `NTSecAPI.h`. The Windows 2000 SDK's (`/opt/nt50/axp64/mssdk/include`) compiles with Visual C++ 4.1 once `ULONG_PTR` is defined.
 - `STRICT` isn't the default, as it is in later SDKs: `CallWindowProc` then takes a `FARPROC`. Define it.
 - A precompiled header left from another CPU's build gives syntax errors in unrelated headers. Clear the object folder first.
-- `ntrun` runs console programs of any CPU, slowly, so command-line tools can be tested without the machine. It has no `OLEAUT32.DLL`, so not 7-Zip.
+- `ntrun` runs console programs of any CPU, slowly, so command-line tools can be tested without the machine. It has no `OLEAUT32.DLL`, so not 7-Zip, and a program timing itself with a second thread (UnixBench) never finishes.
 
 ## NT 4.0
 

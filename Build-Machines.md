@@ -23,7 +23,7 @@ No NT machine builds ARM. The `tenox7/pint40sdk` Docker image (`--platform linux
 | UnixBench | `unixbench/portable/build-ntsdk.sh [alpha] [mips] [ppc]` |
 | FileZilla | `filezilla/nt4/build.sh` (all four CPUs) |
 
-The v1.0 Alpha and PowerPC builds of 7-Zip, Notepad++ and UnixBench were made on the MiSTer machines above; the ntsdk scripts make the same programs. ntsdk's `ntrun` also runs console programs for any of the three CPUs, which is how the MIPS builds were checked.
+The v1.0 Alpha and PowerPC builds of 7-Zip, Notepad++ and UnixBench were made on the MiSTer machines above; the ntsdk scripts make the same programs. No machine runs the MIPS builds yet.
 
 Test machines: NT 4.0 SP2 for PowerPC on QEMU's IBM 40P (tenox's image, with the `ntexec` agent for sending files and running programs), and PINT 4.0 on QEMU `raspi2b` (the `pint40-qemu` bundle).
 

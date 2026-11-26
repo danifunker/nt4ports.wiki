@@ -24,6 +24,7 @@ No NT machine builds ARM. The `tenox7/pint40sdk` Docker image (`--platform linux
 | FileZilla | `filezilla/nt4/build.sh` (all four CPUs) |
 | Neko Project II | `np2_gdi/ntsdk/build.sh alpha\|mips\|ppc np2_gdi`, ARM: `np2_gdi/pint/build.sh` |
 | ScummVM | `scummvm/ntsdk/build.sh alpha\|mips\|ppc scummvm-0.6.1 SDL-1.2.15`, ARM: `scummvm/pint/build.sh` |
+| ScummVM 2.9.1 | ARM only: `scummvm-2.9/pint/build.sh scummvm-2.9.1 SDL-1.2.15` (needs g++ for ScummVM's create_project) |
 
 The v1.0 Alpha and PowerPC builds of 7-Zip, Notepad++ and UnixBench were made on the MiSTer machines above; the ntsdk scripts make the same programs. No machine runs the MIPS builds yet.
 

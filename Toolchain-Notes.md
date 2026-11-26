@@ -43,3 +43,9 @@ Forced headers (`notepad++/compat/npp_vc4.h`, `7zip/ppc/p7_vc4.h`) cover the mis
 - No STL. Notepad++ uses the small one in `notepad++/compat`, FileZilla the one in `filezilla/nt4/stl`.
 - Its `cl`, `link` and `rc` set `INCLUDE` and `LIB` themselves: extra folders go in through `CL` and `LINK`.
 - MSVC 14 needs `__std_terminate`, which the old runtime lacks.
+- Its headers are NT 4.0's: no `stdint.h`, `inttypes.h`, `<new>`, `<limits>`, `<initializer_list>` or `<cxxx>` headers, no float math functions on ARM (only on MIPS), no C99 math, `snprintf` or `strtoll`, no `ULONG_PTR` or other Windows 2000 types. `scummvm-2.9/pint/include` has small versions of each.
+- MSVC 14 knows the float math functions as intrinsics: they can be declared but not defined inline. Defined in a C++ file, optimised, `(float)tan((double)x)` compiles to `tanf(x)`, so a `tanf` written that way calls itself: build such wrappers with `-Od -Oi-`.
+- The runtime has `_ftelli64` and `_fseeki64`, undeclared; its `fgetpos` calls them, so defining your own on top of `fgetpos` recurses.
+- No exception support worth having: build with `-EHs-c-` where the code throws nothing (otherwise it wants `eh vector copy constructor iterator`). Also `-GS- -Zc:sizedDealloc- -Zc:threadSafeInit- -Zc:tlsGuards-`.
+- A link of thousands of objects overflows the command line with no message: use a response file.
+- Dr. Watson on PINT writes only its banner, no stack. A thread that suspends the main one, logs `GetThreadContext` and the stack's code addresses, plus the link map, finds a hang.

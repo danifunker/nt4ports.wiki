@@ -10,6 +10,7 @@ Updated 2026-11-26. "Tested" means run on that machine, not just built.
 | FileZilla 2.2.32 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 | Neko Project II (np2_gdi) | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 | ScummVM 0.6.1 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
+| ScummVM 2.9.1 | — | — | — | Built, tested in QEMU |
 
 Alpha, MIPS and PowerPC all build on Linux with [tenox7/ntsdk](https://github.com/tenox7/ntsdk) (see [[Build Machines]]). The MIPS builds have no machine to run on; ntsdk's `ntrun` can't stand in: 7-Zip needs `OLEAUT32.DLL`, which it lacks, and UnixBench's timed tests never end there. The ntsdk PowerPC builds of 7za and Notepad++ were also run on the QEMU 40P: 7z and zip archives made, tested and extracted byte for byte; a file opened, edited and saved.
 
@@ -82,3 +83,18 @@ ScummVM 0.6.1 with SDL 1.2.15 (GDI and `waveOut`), patched for Visual C++ 4.1 by
 | Simon the Sorcerer, Beneath a Steel Sky, Broken Sword | Not tested | Not tested | Not tested | Not tested |
 
 With no sound device, Flight of the Amazon Queen's intro used to wait for ever on its first sound effect (upstream's bug too); the patch makes the mixer drop sounds when it has no device. On the PowerPC VM's 16-colour desktop the colours band; use 65536 colours or more.
+
+## ScummVM 2.9.1 (ARM)
+
+ScummVM 2.9.1 with SDL 1.2.15 and zlib, built with the PINT SDK by `scummvm-2.9/` in the repository: about 75 engines, every one that needs no library but zlib except Blade Runner, Ultima, mTropolis and Director. Visual C++ 4.1 can't build it, so there's no Alpha, MIPS or PowerPC build.
+
+| | PINT 4.0, QEMU raspi2b |
+|---|---|
+| Launcher, current theme | Yes |
+| Day of the Tentacle (SCUMM), Flight of the Amazon Queen, Simon the Sorcerer (AGOS), Gobliiins (Gob), Gold Rush! (AGI) | Start and play |
+| Conquests of the Longbow (SCI) | Reaches its menu with no sound (`scummvm-nosound.bat`); with sound it waits on the Sierra logo |
+| Saving and loading | Not tried |
+| Sound | Mixer starts; not listened to |
+| Real Raspberry Pi | Not tried |
+
+QEMU's Pi has no sound device: `waveOut` takes the sound and never plays it, and SCI games time their scenes by their music. Ctrl+Q doesn't quit; Alt+F4 does.

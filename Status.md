@@ -98,7 +98,7 @@ ScummVM 1.2.1 (2010, the first with SCI) with SDL 1.2.15 and zlib, patched for V
 | Gold Rush! (AGI) | Not started | Runs its logic scripts |
 | Sound | `waveOut` plays in real time; not listened to | — |
 
-At 22 kHz the core can't emulate AdLib music in real time, and SCI games, timed by their music, crawl (Longbow sat on its logo for minutes at 100% CPU), so the build defaults to 11 kHz. The core's TGA card has only 256 colours; ScummVM draws in 16-bit and SDL maps every frame down, so 256-colour games look nearly 16-colour and drawing costs time. Alt+F4 doesn't close ScummVM; its close button does.
+At 22 kHz the core can't emulate AdLib music in real time, and SCI games, timed by their music, crawl (Longbow sat on its logo for minutes at 100% CPU), so the build defaults to 11 kHz. The core's TGA card has only 256 colours. ScummVM 1.2.1 draws in 16-bit, so the patch adds a palettized mode for 8-bit desktops: 8-bit games go straight to an 8-bit window with their own palette (Day of the Tentacle, Longbow and Gold Rush! in their real colours; Gold Rush! at 12% CPU), the launcher and menus through a colour cube. Alt+F4 doesn't close ScummVM; its close button does.
 
 ## ScummVM 2.9.1 (ARM)
 

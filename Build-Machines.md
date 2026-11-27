@@ -14,7 +14,7 @@ No NT machine builds ARM. The `tenox7/pint40sdk` Docker image (`--platform linux
 
 ## Linux (every app, Alpha, MIPS and PowerPC)
 
-[tenox7/ntsdk](https://github.com/tenox7/ntsdk) runs Microsoft's own compilers with `ntrun`, no VM, so no NT machine is needed to build: Visual C++ 4.1 for Alpha, MIPS and PowerPC. FileZilla's Alpha build uses Visual C++ 6.0 for Alpha from the CD (`msvc60pro_en-us_alpha.iso`) instead. ARM uses the PINT SDK: ntsdk has no ARM target.
+[tenox7/ntsdk](https://github.com/tenox7/ntsdk) runs Microsoft's own compilers with `ntrun`, no VM, so no NT machine is needed to build: Visual C++ 4.1 for Alpha, MIPS and PowerPC. FileZilla's Alpha build and ScummVM 1.2.1 use Visual C++ 6.0 for Alpha from the CD (`msvc60pro_en-us_alpha.iso`) instead. ARM uses the PINT SDK: ntsdk has no ARM target.
 
 | App | Script in the repository |
 |---|---|
@@ -24,6 +24,7 @@ No NT machine builds ARM. The `tenox7/pint40sdk` Docker image (`--platform linux
 | FileZilla | `filezilla/nt4/build.sh` (all four CPUs) |
 | Neko Project II | `np2_gdi/ntsdk/build.sh alpha\|mips\|ppc np2_gdi`, ARM: `np2_gdi/pint/build.sh` |
 | ScummVM | `scummvm/ntsdk/build.sh alpha\|mips\|ppc scummvm-0.6.1 SDL-1.2.15`, ARM: `scummvm/pint/build.sh` |
+| ScummVM 1.2.1 | Alpha only: `VC6=... scummvm-1.2/ntsdk/build.sh scummvm-1.2.1 SDL-1.2.15` |
 | ScummVM 2.9.1 | ARM only: `scummvm-2.9/pint/build.sh scummvm-2.9.1 SDL-1.2.15` (needs g++ for ScummVM's create_project) |
 
 The v1.0 Alpha and PowerPC builds of 7-Zip, Notepad++ and UnixBench were made on the MiSTer machines above; the ntsdk scripts make the same programs. No machine runs the MIPS builds yet.

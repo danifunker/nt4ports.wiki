@@ -22,6 +22,20 @@ Forced headers (`notepad++/compat/npp_vc4.h`, `7zip/ppc/p7_vc4.h`) cover the mis
 - Without `-GX`, it won't make a temporary class object from a string literal for a `const String &` parameter; ScummVM also needed `-D_WINDOWS` for the same error in some files, cause unknown.
 - A pointer to an `extern "C"` function is a different type from a C++ one with the same signature: cast it.
 
+## Visual C++ 6.0 (Alpha)
+
+From the Visual C++ 6.0 CD for Alpha, run by ntsdk. Much nearer the C++ standard than 4.1, but ScummVM 1.2.1 still needed `scummvm-1.2/compat/svm_vc6.h` and a 113-file patch.
+
+- A function template whose template arguments aren't in its parameter types gets one name for every instantiation, and the linker keeps one: `f<1>()` and `f<2>()` both run `f<2>`, with no warning. Give it an unused, defaulted parameter that carries the argument (`const VC6Int<N> * = 0`); `dumpbin -symbols` then shows one name each. Taking the address of `f<1>` doesn't compile.
+- No `return` of a void expression in a template, no in-class `static const` initialisers, no partial ordering of function templates, no argument-dependent lookup, no template friends, no covariant return types.
+- Member templates defined outside their class fail or crash the compiler; define them in the class or make them free functions.
+- No aggregate initialiser for a structure with a member of a class type (`Common::Rect`) or a reference, and no empty `{ }`.
+- `delete` won't take a pointer to const.
+- `NS::Base::f()` from a derived class in another namespace is taken for a static call (C2352): write `Base::f()`. A base class's own namespace isn't searched through the base.
+- It crashes (C1001) on a class template with a non-type parameter after a global function declared with a namespace's type, even in a five-line file. A typedef for that type avoids it.
+- `-Zm500` for big files; `-Zm1800` and more fail on others (C1063).
+- No `INVALID_FILE_ATTRIBUTES` or `DWORD_PTR` in its headers, and SDL's `Uint8` (`unsigned __int8`) isn't `unsigned char` in function pointer types.
+
 ## tenox7/ntsdk
 
 - `docker run --rm -v DIR:/src tenox7/ntsdk nt40 alpha|mips|ppc|x86 COMMAND`. Inside, `INCLUDE` is `C:\mstools\include;C:\msdev\include;C:\msdev\mfc\include` and `/src` is `Z:\src`.
@@ -30,7 +44,7 @@ Forced headers (`notepad++/compat/npp_vc4.h`, `7zip/ppc/p7_vc4.h`) cover the mis
 - No `NTSecAPI.h`. The Windows 2000 SDK's (`/opt/nt50/axp64/mssdk/include`) compiles with Visual C++ 4.1 once `ULONG_PTR` is defined.
 - `STRICT` isn't the default, as it is in later SDKs: `CallWindowProc` then takes a `FARPROC`. Define it.
 - A precompiled header left from another CPU's build gives syntax errors in unrelated headers. Clear the object folder first.
-- `ntrun` runs console programs of any CPU, slowly, so command-line tools can be tested without the machine. It has no `OLEAUT32.DLL`, so not 7-Zip, and a program timing itself with a second thread (UnixBench) never finishes.
+- `ntrun` runs console programs of any CPU, slowly, so command-line tools can be tested without the machine. It has no `OLEAUT32.DLL`, so not 7-Zip, and a program timing itself with a second thread (UnixBench) never finishes. It can't start NT's own `winmm.dll`; `scummvm-1.2/test/winmm.c` stands in for it. It doesn't set `USERPROFILE`, which NT 4.0 always does.
 
 ## NT 4.0
 

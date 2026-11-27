@@ -30,6 +30,8 @@ Neko Project II: `np2_gdi/package.sh` makes its four zips and `np2_gdi-0.81a-nt4
 
 ScummVM: `scummvm/package.sh` makes its four zips and `scummvm-0.6.1-nt4-src.zip`, ScummVM 0.6.1 and SDL 1.2.15 as released plus the `scummvm` folder. SDL is linked statically, so its source goes with every release. Never ship game data.
 
+ScummVM 1.2.1: `scummvm-1.2/package.sh` makes `scummvm-1.2.1-nt4-alpha.zip` (with ScummVM's engine data files and its two GUI themes) and `scummvm-1.2.1-nt4-src.zip`, ScummVM 1.2.1 and SDL as released plus the port's folders.
+
 ScummVM 2.9.1: `scummvm-2.9/package.sh` makes `scummvm-2.9.1-nt4-arm.zip` (with an empty `scummvm.ini` for portable mode, and `scummvm-nosound.bat`) and `scummvm-2.9.1-nt4-src.zip`, ScummVM 2.9.1, SDL and zlib as released plus the port's folders. ScummVM's source makes it big (265 MB).
 
 

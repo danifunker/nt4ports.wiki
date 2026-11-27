@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-26. "Tested" means run on that machine, not just built.
+Updated 2026-11-27. "Tested" means run on that machine, not just built.
 
 | App | Alpha | MIPS | PowerPC | ARM (PINT) |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ Updated 2026-11-26. "Tested" means run on that machine, not just built.
 | FileZilla 2.2.32 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 | Neko Project II (np2_gdi) | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 | ScummVM 0.6.1 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
+| ScummVM 1.2.1 | Built, run in ntrun | — | — | — |
 | ScummVM 2.9.1 | — | — | — | Built, tested in QEMU |
 
 Alpha, MIPS and PowerPC all build on Linux with [tenox7/ntsdk](https://github.com/tenox7/ntsdk) (see [[Build Machines]]). The MIPS builds have no machine to run on; ntsdk's `ntrun` can't stand in: 7-Zip needs `OLEAUT32.DLL`, which it lacks, and UnixBench's timed tests never end there. The ntsdk PowerPC builds of 7za and Notepad++ were also run on the QEMU 40P: 7z and zip archives made, tested and extracted byte for byte; a file opened, edited and saved.
@@ -83,6 +84,20 @@ ScummVM 0.6.1 with SDL 1.2.15 (GDI and `waveOut`), patched for Visual C++ 4.1 by
 | Simon the Sorcerer, Beneath a Steel Sky, Broken Sword | Not tested | Not tested | Not tested | Not tested |
 
 With no sound device, Flight of the Amazon Queen's intro used to wait for ever on its first sound effect (upstream's bug too); the patch makes the mixer drop sounds when it has no device. On the PowerPC VM's 16-colour desktop the colours band; use 65536 colours or more.
+
+## ScummVM 1.2.1 (Alpha)
+
+ScummVM 1.2.1 (2010, the first with SCI) with SDL 1.2.15 and zlib, patched for Visual C++ 6.0 for Alpha by `scummvm-1.2/` in the repository: the engines of its own Visual Studio projects, SCI and AGI among them. No MP3, Ogg Vorbis, FLAC, MT-32 emulator or DOSBox OPL (AdLib plays through MAME's). Visual C++ 4.1 can't build it, so there's no MIPS or PowerPC build.
+
+It hasn't run on an Alpha. In ntsdk's Alpha emulator, `ntrun` (no screen or sound; `scummvm-1.2/test/ntrun-test.sh`, with a stand-in `winmm.dll`):
+
+| | ntrun (Alpha) |
+|---|---|
+| `--version`, `--list-games` | Yes |
+| Detector: Gold Rush! (AGI), Conquests of the Longbow (SCI), Gobliiins, Flight of the Amazon Queen, Simon the Sorcerer, Day of the Tentacle | All detected |
+| Conquests of the Longbow, with SDL's dummy video and sound | From the Sierra logo (room 803) into the intro (rooms 98, 96) |
+| Gold Rush!, the same | Runs its logic scripts |
+| Seen, heard or played | No |
 
 ## ScummVM 2.9.1 (ARM)
 

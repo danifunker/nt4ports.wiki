@@ -24,7 +24,7 @@ Check items off here as they are done, and add new ones at the bottom of their s
 - [ ] Neko Project II on Alpha and MIPS: built, never run. Its sound, settings dialogs and hard disk images, everywhere.
 - [ ] ScummVM on Alpha and MIPS: built, never run. Its sound, listened to, everywhere (the PowerPC VM has no sound card). Simon the Sorcerer, Beneath a Steel Sky and Broken Sword, everywhere.
 - [ ] ScummVM 2.9.1 on a real Raspberry Pi; its sound, saving and loading, and most of its engines. Ctrl+Q doesn't quit a game.
-- [ ] ScummVM 1.2.1 on a real Alpha: built with Visual C++ 6.0, run only in ntsdk's emulator with no screen or sound. Its GUI, its games played, its sound.
+- [ ] ScummVM 1.2.1 on the MiSTer Alpha: listen to its sound; play the games through, not just their intros; draw 8-bit games straight to the 256-colour screen (ScummVM's 16-bit drawing costs time and colour there).
 - [ ] ScummVM with Sierra's games for MIPS and PowerPC: Visual C++ 4.1 can't build 1.2.1. A late 0.x (0.10 to 0.13) would bring AGI but not SCI; SCI needs 1.2's code rewritten for 4.1, or C through an LLVM C backend.
 - [ ] ScummVM 2.9 for Alpha, MIPS and PowerPC: needs another route than Visual C++ 4.1 or 6.0 (C through an LLVM C backend).
 - [ ] FileZilla's SFTP (FzSFtp.exe), Site Manager and settings dialogs, everywhere.

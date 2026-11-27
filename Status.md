@@ -10,7 +10,7 @@ Updated 2026-11-27. "Tested" means run on that machine, not just built.
 | FileZilla 2.2.32 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 | Neko Project II (np2_gdi) | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
 | ScummVM 0.6.1 | Built | Built | Built, tested in QEMU | Built, tested in QEMU |
-| ScummVM 1.2.1 | Built, run in ntrun | — | — | — |
+| ScummVM 1.2.1 | Built, tested on the MiSTer core | — | — | — |
 | ScummVM 2.9.1 | — | — | — | Built, tested in QEMU |
 
 Alpha, MIPS and PowerPC all build on Linux with [tenox7/ntsdk](https://github.com/tenox7/ntsdk) (see [[Build Machines]]). The MIPS builds have no machine to run on; ntsdk's `ntrun` can't stand in: 7-Zip needs `OLEAUT32.DLL`, which it lacks, and UnixBench's timed tests never end there. The ntsdk PowerPC builds of 7za and Notepad++ were also run on the QEMU 40P: 7z and zip archives made, tested and extracted byte for byte; a file opened, edited and saved.
@@ -89,15 +89,16 @@ With no sound device, Flight of the Amazon Queen's intro used to wait for ever o
 
 ScummVM 1.2.1 (2010, the first with SCI) with SDL 1.2.15 and zlib, patched for Visual C++ 6.0 for Alpha by `scummvm-1.2/` in the repository: the engines of its own Visual Studio projects, SCI and AGI among them. No MP3, Ogg Vorbis, FLAC, MT-32 emulator or DOSBox OPL (AdLib plays through MAME's). Visual C++ 4.1 can't build it, so there's no MIPS or PowerPC build.
 
-It hasn't run on an Alpha. In ntsdk's Alpha emulator, `ntrun` (no screen or sound; `scummvm-1.2/test/ntrun-test.sh`, with a stand-in `winmm.dll`):
+| | AlphaStation 200 core, MiSTer (NT 4.0 TSE, 256 colours) | ntrun (no screen) |
+|---|---|---|
+| Launcher, modern theme, game list | Yes | — |
+| Detector: Gold Rush!, Longbow, Gobliiins, Flight of the Amazon Queen, Simon the Sorcerer, Day of the Tentacle | — | All detected |
+| Day of the Tentacle (SCUMM) | Intro plays through; autosave works | — |
+| Conquests of the Longbow (SCI) | Logo to title screen in about 30 s, main menu within 45 s, at 11 kHz | Logo into the intro |
+| Gold Rush! (AGI) | Not started | Runs its logic scripts |
+| Sound | `waveOut` plays in real time; not listened to | — |
 
-| | ntrun (Alpha) |
-|---|---|
-| `--version`, `--list-games` | Yes |
-| Detector: Gold Rush! (AGI), Conquests of the Longbow (SCI), Gobliiins, Flight of the Amazon Queen, Simon the Sorcerer, Day of the Tentacle | All detected |
-| Conquests of the Longbow, with SDL's dummy video and sound | From the Sierra logo (room 803) into the intro (rooms 98, 96) |
-| Gold Rush!, the same | Runs its logic scripts |
-| Seen, heard or played | No |
+At 22 kHz the core can't emulate AdLib music in real time, and SCI games, timed by their music, crawl (Longbow sat on its logo for minutes at 100% CPU), so the build defaults to 11 kHz. The core's TGA card has only 256 colours; ScummVM draws in 16-bit and SDL maps every frame down, so 256-colour games look nearly 16-colour and drawing costs time. Alt+F4 doesn't close ScummVM; its close button does.
 
 ## ScummVM 2.9.1 (ARM)
 
